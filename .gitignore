@@ -1,0 +1,38 @@
+# Node / npm (not used — pure CDN + plain HTML)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.*.bak
+
+# Local dev (Vercel deployment files, python http.server cache)
+.vercel/
+*.log
+
+# Vercel CLI state
+~/.vercel/
+
+# mavis local state (not source)
+.mavis/plans/*/state.json
+.mavis/plans/*/outputs/*/worktree/
+
+# local dev artifacts
+deliverable.md
+server.err
+wb.err
+wb.out
+test/
+

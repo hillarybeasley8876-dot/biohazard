@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FPS Game — Player & Zombie Smoke Test</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #0a1410; color: #b6c2b6; font-family: monospace; overflow: hidden; }
+    #hud { position: fixed; top: 8px; left: 8px; font-size: 12px; line-height: 1.4; background: rgba(0,0,0,0.4); padding: 6px 10px; border-radius: 4px; pointer-events: none; }
+    #hud b { color: #ffd86b; }
+  </style>
+  <!-- Importmap: lets player.js / zombie.js use `import * as THREE from 'three'` -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div>FPS Game — Player &amp; Zombie smoke test</div>
+    <div>Click canvas to lock pointer. ESC to release.</div>
+    <div>WASD move · Shift sprint · Space jump · Ctrl crouch · Click fire</div>
+    <div>HP: <b id="hp">100</b> · Zombies: <b id="zcount">0</b> · State: <b id="pstate">idle</b></div>
+  </div>
+  <script type="module" src="src/_smoke.js"></script>
+  <script>
+    // Wire up a minimal HUD refresh and click-to-lock.
+    setInterval(() => {
+      const p = window.FPSGame && window.FPSGame.player;
+      const z = window.FPSGame && window.FPSGame.zombies;
+      const hp = document.getElementById('hp');
+      const zc = document.getElementById('zcount');
+      const ps = document.getElementById('pstate');
+      if (hp && p) hp.textContent = p.hp + ' / ' + p.maxHp;
+      if (zc && z) zc.textContent = z.length;
+      if (ps && p) ps.textContent = p.state;
+    }, 100);
+    document.body.addEventListener('click', () => {
+      if (document.body.requestPointerLock) document.body.requestPointerLock();
+    });
+  </script>
+</body>
+</html>
+
